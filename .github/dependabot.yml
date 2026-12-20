@@ -1,0 +1,25 @@
+version: 2
+updates:
+  # npm workspaces (frontend, backend, shared) share the root package-lock.json
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      # Wait 7 days after a release before proposing it (does not delay security updates)
+      default-days: 7
+    groups:
+      npm-patch:
+        update-types:
+          - "patch"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      actions-patch:
+        update-types:
+          - "patch"
