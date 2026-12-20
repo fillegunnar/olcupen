@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 // Tests run against the production build (`vite preview`), i.e. what gets
 // deployed to GitHub Pages.
 export default defineConfig({
-  testDir: "./e2e",
+  testDir: "./test",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

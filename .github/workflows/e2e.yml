@@ -34,7 +34,7 @@ jobs:
         working-directory: frontend
 
       - name: Run Playwright tests
-        run: npm run test:e2e
+        run: npm test
         working-directory: frontend
 
       - name: Upload report
