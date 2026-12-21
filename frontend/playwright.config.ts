@@ -2,7 +2,8 @@ import { defineConfig, devices } from "@playwright/test";
 
 // By default, tests run against the production build (`vite preview`).
 // Set BASE_URL to test a deployed site instead, e.g. BASE_URL=https://loaolcup.se
-const baseURL = process.env.BASE_URL;
+// An empty BASE_URL (as CI passes when no site is given) counts as unset.
+const baseURL = process.env.BASE_URL || undefined;
 
 export default defineConfig({
   testDir: "./test",
