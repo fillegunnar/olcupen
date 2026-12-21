@@ -1,0 +1,51 @@
+name: Test
+
+# Shared Playwright test job, called by pr.yml and main.yml.
+on:
+  workflow_call:
+    inputs:
+      base-url:
+        description: Site to test. Empty means build and serve the frontend locally.
+        type: string
+        default: ''
+      report-name:
+        description: Name of the uploaded Playwright report artifact.
+        type: string
+        default: playwright-report
+
+permissions:
+  contents: read
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+        working-directory: frontend
+
+      - name: Run Playwright tests
+        run: npm test
+        working-directory: frontend
+        env:
+          BASE_URL: ${{ inputs.base-url }}
+
+      - name: Upload report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.report-name }}
+          path: frontend/playwright-report/
+          retention-days: 14
