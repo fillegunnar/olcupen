@@ -2,13 +2,11 @@
   "name": "olcupen",
   "version": "0.0.1",
   "private": true,
-  "workspaces": ["frontend", "backend", "shared"],
+  "workspaces": ["frontend"],
   "scripts": {
     "dev": "npm run dev --workspaces --if-present",
     "dev:frontend": "npm run dev --workspace=frontend",
-    "dev:backend": "npm run dev --workspace=backend",
     "build": "npm run build --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present",
-    "test:backend:podman": "./scripts/run-backend-tests-podman.sh"
+    "test": "npm run test --workspaces --if-present"
   }
 }
