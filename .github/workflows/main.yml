@@ -3,6 +3,8 @@ name: Main
 on:
   push:
     branches: [master]
+  # Started by pr.yml after it merges a Dependabot PR.
+  workflow_dispatch:
 
 permissions:
   contents: read
