@@ -1,16 +1,14 @@
-name: CI
+name: Main
 
 on:
-  pull_request:
   push:
     branches: [master]
-  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: main
   cancel-in-progress: true
 
 jobs:
@@ -46,7 +44,6 @@ jobs:
           retention-days: 14
 
   build:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
