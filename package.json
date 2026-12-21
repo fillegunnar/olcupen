@@ -7,8 +7,6 @@
     "dev": "npm run dev --workspaces --if-present",
     "dev:frontend": "npm run dev --workspace=frontend",
     "build": "npm run build --workspaces --if-present",
-    "lint": "npm run lint --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present",
-    "hooks:install": "git config core.hooksPath .githooks"
+    "test": "npm run test --workspaces --if-present"
   }
 }
