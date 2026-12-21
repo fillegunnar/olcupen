@@ -9,6 +9,12 @@ updates:
       # Wait 7 days after a release before proposing it (does not delay security updates)
       default-days: 7
     groups:
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
       npm-patch:
         update-types:
           - "patch"
