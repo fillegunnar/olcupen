@@ -9,8 +9,6 @@ updates:
       # Wait 7 days after a release before proposing it (does not delay security updates)
       default-days: 7
     groups:
-      # react and react-dom must be the exact same version, so update them together.
-      # Listed first: a dependency joins the first group it matches.
       react:
         patterns:
           - "react"
