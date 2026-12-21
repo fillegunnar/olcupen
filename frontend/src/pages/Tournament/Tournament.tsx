@@ -259,22 +259,25 @@ export default function Tournament() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const fetchGroups = useCallback(async () => {
-    try {
-      const [rowsO, rowsL, rowsF] = await Promise.all([
-        fetchSheet("Ö", "A1:K20"),
-        fetchSheet("L", "A1:K20"),
-        fetchSheet("finaler", "A1:N10"),
-      ]);
-      setGroups([parseGroup("Grupp Ö", rowsO), parseGroup("Grupp L", rowsL)]);
-      setFinals(parseFinals(rowsF));
-      setError(null);
-    } catch (err) {
-      console.error("Failed to fetch sheet data:", err);
-      setError("Kunde inte hämta data från Google Sheets.");
-    } finally {
-      setLoading(false);
-    }
+  const fetchGroups = useCallback(() => {
+    // State is only set in promise callbacks, never synchronously.
+    Promise.all([
+      fetchSheet("Ö", "A1:K20"),
+      fetchSheet("L", "A1:K20"),
+      fetchSheet("finaler", "A1:N10"),
+    ])
+      .then(([rowsO, rowsL, rowsF]) => {
+        setGroups([parseGroup("Grupp Ö", rowsO), parseGroup("Grupp L", rowsL)]);
+        setFinals(parseFinals(rowsF));
+        setError(null);
+      })
+      .catch((err) => {
+        console.error("Failed to fetch sheet data:", err);
+        setError("Kunde inte hämta data från Google Sheets.");
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   }, []);
 
   useEffect(() => {
