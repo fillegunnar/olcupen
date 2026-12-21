@@ -29,19 +29,23 @@ test("every page loads", async ({ page }) => {
   }
 });
 
-// Hits the real Google Sheets, so it only checks that data was fetched and
-// rendered, not what the data is.
-test("Google Sheets data shows up", async ({ page }) => {
+// Hits the real Google Sheets, so it only checks that the data loaded without
+// errors, not what the data is (the sheets may be empty between seasons).
+test("Google Sheets data loads", async ({ page }) => {
+  const sheetTimeout = { timeout: 15_000 };
+
   await page.goto("/#/tournament");
-  await expect(page.getByRole("heading", { name: "Grupp Ö" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Grupp Ö" })).toBeVisible(sheetTimeout);
   await expect(page.getByRole("heading", { name: "Finaler" })).toBeVisible();
   await expect(page.locator(".tournament-error")).toHaveCount(0);
 
   await page.goto("/#/teams");
-  await expect(page.locator(".teams-grid")).toBeVisible();
+  // The grid is only rendered after a successful load, even with zero teams.
+  await expect(page.locator(".teams-grid")).toBeAttached(sheetTimeout);
   await expect(page.locator(".teams-error")).toHaveCount(0);
 
   await page.goto("/#/olabladet");
-  await expect(page.locator(".olabladet-story, .olabladet-hero").first()).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Ölabladet" })).toBeVisible();
+  await expect(page.getByText("Hämtar artiklar…")).toBeHidden(sheetTimeout);
   await expect(page.locator(".tournament-error")).toHaveCount(0);
 });
