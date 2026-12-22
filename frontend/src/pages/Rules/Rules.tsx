@@ -70,7 +70,7 @@ export default function Rules() {
       <PrizeList items={prizes} />
 
       <h1>Upplägg och regler för utklädnadstävling</h1>
-      <RuleList items={dressingRules}/>
+      <RuleList items={dressingRules} />
 
       <h1>Regler</h1>
       <RuleList items={rules} />
