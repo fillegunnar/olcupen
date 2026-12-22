@@ -2,8 +2,7 @@
 
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
-echo "pre-commit: running lint..."
-if ! npm run lint; then
-  echo "pre-commit: lint failed, commit aborted. Fix the errors or use 'git commit --no-verify' to skip." >&2
+if ! npx --no-install lint-staged; then
+  echo "pre-commit: lint failed on staged files, commit aborted. Fix the errors or use 'git commit --no-verify' to skip." >&2
   exit 1
 fi
