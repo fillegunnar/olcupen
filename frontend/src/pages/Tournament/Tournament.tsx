@@ -260,7 +260,6 @@ export default function Tournament() {
   const [loading, setLoading] = useState(true);
 
   const fetchGroups = useCallback(() => {
-    // State is only set in promise callbacks, never synchronously.
     Promise.all([
       fetchSheet("Ö", "A1:K20"),
       fetchSheet("L", "A1:K20"),
