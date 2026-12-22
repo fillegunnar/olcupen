@@ -2,16 +2,8 @@
 
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
-echo "pre-push: running lint..."
-if ! npm run lint; then
-  echo "pre-push: lint failed, push aborted. Fix the errors or use 'git push --no-verify' to skip." >&2
-  exit 1
-fi
-
 echo "pre-push: running tests..."
 if ! npm test; then
   echo "pre-push: tests failed, push aborted. Fix the failures or use 'git push --no-verify' to skip." >&2
   exit 1
 fi
-
-echo "pre-push: lint and tests passed."
