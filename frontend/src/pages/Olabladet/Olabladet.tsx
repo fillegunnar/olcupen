@@ -343,22 +343,21 @@ export default function Olabladet() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const loadStories = useCallback(async () => {
-    try {
-      const data = await fetchStories();
-      setStories(data);
-      setError(null);
-    } catch (err) {
-      console.error("Failed to fetch Ölabladet stories:", err);
-      setError("Kunde inte hämta artiklar.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    loadStories();
-  }, [loadStories]);
+    // State is only set in promise callbacks, never synchronously in the effect.
+    fetchStories()
+      .then((data) => {
+        setStories(data);
+        setError(null);
+      })
+      .catch((err) => {
+        console.error("Failed to fetch Ölabladet stories:", err);
+        setError("Kunde inte hämta artiklar.");
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
 
   const toggle = (headline: string) =>
     setExpanded((prev) => {
@@ -529,10 +528,18 @@ function ToggleNewsSort({
     return bRect.left - wRect.left;
   }, []);
 
-  useEffect(() => {
-    setKungLeft(computeKungLeft(mode));
-    setKungReady(true);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Measure the initial kung position once the wrapper (and its buttons) mount.
+  // A callback ref runs when the element is attached, so no effect is needed.
+  const initialModeRef = useRef(mode);
+  const setWrapperRef = useCallback(
+    (el: HTMLDivElement | null) => {
+      wrapperRef.current = el;
+      if (!el) return;
+      setKungLeft(computeKungLeft(initialModeRef.current));
+      setKungReady(true);
+    },
+    [computeKungLeft],
+  );
 
   const handleClick = (newMode: ViewMode) => {
     if (newMode === mode || phase !== "idle") return;
@@ -581,7 +588,7 @@ function ToggleNewsSort({
 
   return (
     <div className="olabladet-toggle">
-      <div className="olabladet-toggle-buttons" ref={wrapperRef}>
+      <div className="olabladet-toggle-buttons" ref={setWrapperRef}>
         {TOGGLE_MODES.map((m, i) => (
           <button
             key={m}
