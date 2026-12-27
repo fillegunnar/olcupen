@@ -10,5 +10,8 @@
     "lint": "npm run lint --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "hooks:install": "git config core.hooksPath .githooks"
+  },
+  "devDependencies": {
+    "lint-staged": "17.7.0"
   }
 }

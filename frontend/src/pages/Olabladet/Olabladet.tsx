@@ -344,7 +344,6 @@ export default function Olabladet() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    // State is only set in promise callbacks, never synchronously in the effect.
     fetchStories()
       .then((data) => {
         setStories(data);
@@ -528,8 +527,6 @@ function ToggleNewsSort({
     return bRect.left - wRect.left;
   }, []);
 
-  // Measure the initial kung position once the wrapper (and its buttons) mount.
-  // A callback ref runs when the element is attached, so no effect is needed.
   const initialModeRef = useRef(mode);
   const setWrapperRef = useCallback(
     (el: HTMLDivElement | null) => {
