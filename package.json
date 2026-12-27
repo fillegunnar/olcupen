@@ -12,6 +12,6 @@
     "hooks:install": "git config core.hooksPath .githooks"
   },
   "devDependencies": {
-    "lint-staged": "17.7.0"
+    "lint-staged": "17.7.1"
   }
 }
