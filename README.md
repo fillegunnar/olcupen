@@ -6,5 +6,3 @@ A pre-commit hook formats and lints the staged files with [lint-staged](https://
 ```sh
 npm run hooks:install
 ```
-
-To skip a hook once, use `git commit --no-verify` or `git push --no-verify`.
