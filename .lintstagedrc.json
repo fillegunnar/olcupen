@@ -1,3 +1,7 @@
 {
-  "frontend/**/*.{ts,tsx}": "eslint --no-warn-ignored"
+  "frontend/**/*.{ts,tsx,js,jsx,mjs,cjs,json,css}": [
+    "prettier --write",
+    "eslint --no-warn-ignored"
+  ],
+  "frontend/**/*.{md,html}": "prettier --write"
 }

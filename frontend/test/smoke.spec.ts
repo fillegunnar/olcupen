@@ -35,7 +35,9 @@ test("Google Sheets data loads", async ({ page }) => {
   const sheetTimeout = { timeout: 15_000 };
 
   await page.goto("/#/tournament");
-  await expect(page.getByRole("heading", { name: "Grupp Ö" })).toBeVisible(sheetTimeout);
+  await expect(page.getByRole("heading", { name: "Grupp Ö" })).toBeVisible(
+    sheetTimeout,
+  );
   await expect(page.getByRole("heading", { name: "Finaler" })).toBeVisible();
   await expect(page.locator(".tournament-error")).toHaveCount(0);
 
@@ -45,7 +47,9 @@ test("Google Sheets data loads", async ({ page }) => {
   await expect(page.locator(".teams-error")).toHaveCount(0);
 
   await page.goto("/#/olabladet");
-  await expect(page.getByRole("heading", { level: 1, name: "Ölabladet" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Ölabladet" }),
+  ).toBeVisible();
   await expect(page.getByText("Hämtar artiklar…")).toBeHidden(sheetTimeout);
   await expect(page.locator(".tournament-error")).toHaveCount(0);
 });

@@ -9,7 +9,13 @@ interface InfoCardProps {
   children: React.ReactNode;
 }
 
-function InfoCard({ icon, title, href, internalLink, children }: InfoCardProps) {
+function InfoCard({
+  icon,
+  title,
+  href,
+  internalLink,
+  children,
+}: InfoCardProps) {
   const content = (
     <>
       <div className="info-card-icon">{icon}</div>
@@ -65,7 +71,11 @@ export default function Home() {
       <Hero />
 
       <div className="info-cards">
-        <InfoCard icon="📅" title="Datum" href="https://www.facebook.com/loafestkommitten">
+        <InfoCard
+          icon="📅"
+          title="Datum"
+          href="https://www.facebook.com/loafestkommitten"
+        >
           Lördag, 30 maj 2026
           <br />
           Samma dag som livets fest!
