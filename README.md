@@ -6,3 +6,5 @@ A pre-commit hook formats and lints the staged files with [lint-staged](https://
 ```sh
 npm run hooks:install
 ```
+
+AI agents may not skip these hooks: `AGENTS.md` says so, and a Claude Code hook in `.claude/settings.json` blocks commands that try.
