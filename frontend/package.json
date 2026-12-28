@@ -16,13 +16,13 @@
   "dependencies": {
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-router-dom": "7.18.7"
+    "react-router-dom": "7.18.8"
   },
   "devDependencies": {
     "@eslint/css": "2.0.1",
     "@eslint/js": "10.0.1",
     "@eslint/json": "2.1.2",
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "@types/node": "26.0.1",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
@@ -34,6 +34,6 @@
     "prettier": "3.10.3",
     "typescript": "6.0.3",
     "typescript-eslint": "8.62.0",
-    "vite": "8.4.3"
+    "vite": "8.4.4"
   }
 }
